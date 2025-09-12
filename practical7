@@ -1,0 +1,13 @@
+def find_occurrences(text, pattern):
+    """Returns list of starting indices of all occurrences of pattern in text."""
+    indices = []
+    start = 0
+
+    while start <= len(text) - len(pattern):
+        pos = text.find(pattern, start)
+        if pos == -1:
+            break
+        indices.append(pos)
+        start = pos + 1  # Move forward to find overlapping matches too
+
+    return indices if indices else -1
