@@ -1,0 +1,22 @@
+def pyramid(n):
+    """Creates a pyramid of '*' with n rows."""
+    for i in range(1, n + 1):
+        spaces = ' ' * (n - i)
+        stars = '*' * (2 * i - 1)
+        print(spaces + stars)
+
+def reverse_pyramid(n):
+    """Creates a reverse pyramid of '*' with n rows."""
+    for i in range(n, 0, -1):
+        spaces = ' ' * (n - i)
+        stars = '*' * (2 * i - 1)
+        print(spaces + stars)
+
+# 🚀 Main Program
+rows = int(input("Enter the number of rows: "))
+
+print("\nPyramid:")
+pyramid(rows)
+
+print("\nReverse Pyramid:")
+reverse_pyramid(rows)
