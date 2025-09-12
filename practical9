@@ -1,0 +1,52 @@
+# Program to process a text file
+
+def process_file(filename):
+    try:
+        with open(filename, "r") as f:
+            lines = f.readlines()
+    except FileNotFoundError:
+        print("File not found!")
+        return
+
+    # (a) Count characters, words, and lines
+    total_chars = sum(len(line) for line in lines)
+    total_words = sum(len(line.split()) for line in lines)
+    total_lines = len(lines)
+
+    print("Total Characters:", total_chars)
+    print("Total Words:", total_words)
+    print("Total Lines:", total_lines)
+
+    # (b) Frequency of each character using dictionary
+    char_freq = {}
+    for line in lines:
+        for ch in line:
+            char_freq[ch] = char_freq.get(ch, 0) + 1
+
+    print("\nCharacter Frequencies:")
+    for ch, freq in char_freq.items():
+        if ch == "\n":
+            print("\\n :", freq)
+        else:
+            print(f"{ch} : {freq}")
+
+    # (c) Print words in reverse order
+    words = []
+    for line in lines:
+        words.extend(line.split())
+
+    print("\nWords in Reverse Order:")
+    print(" ".join(words[::-1]))
+
+   
+    with open("File1.txt", "w") as f1, open("File2.txt", "w") as f2:
+        for i, line in enumerate(lines, start=1):
+            if i % 2 == 0:
+                f1.write(line)  # even line → File1
+            else:
+                f2.write(line)  # odd line → File2
+
+    print("\nLines copied to File1.txt (even) and File2.txt (odd) successfully.")
+
+
+
