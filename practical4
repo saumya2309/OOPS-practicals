@@ -1,0 +1,37 @@
+def classify_character(ch):
+    """Classify the character type."""
+    if ch.isalpha():
+        return "Letter"
+    elif ch.isdigit():
+        return "Digit"
+    else:
+        return "Special Character"
+
+def check_case(ch):
+    """Check if the letter is uppercase or lowercase."""
+    if ch.isupper():
+        return "Uppercase"
+    else:
+        return "Lowercase"
+
+def digit_to_text(ch):
+    """Convert digit character to its word representation."""
+    digit_names = {
+        '0': "ZERO", '1': "ONE", '2': "TWO", '3': "THREE", '4': "FOUR",
+        '5': "FIVE", '6': "SIX", '7': "SEVEN", '8': "EIGHT", '9': "NINE"
+    }
+    return digit_names.get(ch, "Invalid Digit")
+
+# 🚀 Main Program
+ch = input("Enter a single character: ")
+
+if len(ch) != 1:
+    print("Please enter exactly one character.")
+else:
+    char_type = classify_character(ch)
+    print(f"\na. The character is a: {char_type}")
+
+    if char_type == "Letter":
+        print(f"b. It is: {check_case(ch)}")
+    elif char_type == "Digit":
+        print(f"c. Digit name: {digit_to_text(ch)}")
