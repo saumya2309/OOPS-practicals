@@ -1,0 +1,29 @@
+def frequency(s, ch):
+    """Returns frequency of character ch in string s."""
+    return s.count(ch)
+
+def replace_char(s, old, new):
+    """Replaces all occurrences of old with new in string s."""
+    return s.replace(old, new)
+
+def remove_first(s, ch):
+    """Removes the first occurrence of ch from string s."""
+    return s.replace(ch, '', 1)
+
+def remove_all(s, ch):
+    """Removes all occurrences of ch from string s."""
+    return s.replace(ch, '')
+
+# 🚀 Main Program
+s = input("Enter a string: ")
+ch = input("Enter the character to analyze: ")
+
+print(f"\na. Frequency of '{ch}' in the string: {frequency(s, ch)}")
+
+old = input("\nb. Enter character to replace: ")
+new = input("Enter new character: ")
+print(f"String after replacement: {replace_char(s, old, new)}")
+
+print(f"\nc. String after removing first occurrence of '{ch}': {remove_first(s, ch)}")
+
+print(f"\nd. String after removing all occurrences of '{ch}': {remove_all(s, ch)}")
