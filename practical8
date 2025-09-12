@@ -1,0 +1,10 @@
+def cube_even_integers_for_loop(input_list):
+    result = []
+    for item in input_list:
+        if isinstance(item, int) and item % 2 == 0:
+            result.append(item ** 3)
+    return result
+
+
+def cube_even_integers_list_comp(input_list):
+    return [item ** 3 for item in input_list if isinstance(item, int) and item % 2 == 0]
