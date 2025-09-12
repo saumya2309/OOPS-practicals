@@ -1,0 +1,22 @@
+def swap_prefix(s1, s2, n):
+    """Swaps the first n characters of two strings."""
+    if n > len(s1) or n > len(s2):
+        return "Error: n exceeds the length of one or both strings."
+
+    new_s1 = s2[:n] + s1[n:]
+    new_s2 = s1[:n] + s2[n:]
+    return new_s1, new_s2
+
+# 🚀 Main Program
+s1 = input("Enter first string: ")
+s2 = input("Enter second string: ")
+n = int(input("Enter number of characters to swap: "))
+
+result = swap_prefix(s1, s2, n)
+
+if isinstance(result, tuple):
+    print(f"\nAfter swapping first {n} characters:")
+    print("String 1:", result[0])
+    print("String 2:", result[1])
+else:
+    print(result)
