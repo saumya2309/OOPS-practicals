@@ -1,0 +1,19 @@
+class InvalidNameError(Exception):
+    """Custom exception for invalid names"""
+    pass
+
+def accept_name():
+    try:
+        name = input("Enter your name: ")
+
+        # check if name has only alphabets and spaces
+        if not name.replace(" ", "").isalpha():
+            raise InvalidNameError("Name should not contain digits or special characters!")
+
+        print("Valid name entered:", name)
+
+    except InvalidNameError as e:
+        print("Error:", e)
+
+# Run the function
+accept_name()
